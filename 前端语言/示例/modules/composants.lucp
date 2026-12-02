@@ -1,0 +1,29 @@
+# Module partagé : composants et styles réutilisables
+page "Module partagé" thème "commun"
+
+  thème "commun"
+    accent "#4da3ff"
+    surface "#121c2b"
+    texte "#e6edf3"
+    doux "#8798ad"
+  fin
+
+  style "badge"
+    fond "#17324d"
+    couleur "@accent"
+    rayon 99
+    marge 4
+    taille 11
+  fin
+
+  composant Badge(contenu, ton)
+      texte (contenu) classe ("badge " + ton) taille 11
+  fin
+
+  composant EnTête(titre, sous_titre)
+      colonne espace 4
+        titre (titre) taille 24
+        texte (sous_titre) taille 12
+      fin
+  fin
+fin

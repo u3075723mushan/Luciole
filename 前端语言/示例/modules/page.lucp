@@ -1,0 +1,31 @@
+# Page qui importe un module de composants
+page "Page modulaire" thème "commun"
+  inclure "composants.lucp"
+
+  style "page"
+    fond "#0b1220"
+  fin
+  style "texte"
+    couleur "@doux"
+  fin
+  style "badge.actif"
+    fond "#123a2c"
+    couleur "#4de0a1"
+  fin
+  style "carte"
+    fond "@surface"
+    rayon 12
+    marge 20
+    espace 10
+    bord 1
+    bord_couleur "#24364a"
+  fin
+
+  colonne marge 40 espace 16
+    utiliser EnTête("Module inclus", "Ce composant et ce style viennent d’un autre fichier .lucp.")
+    carte
+      utiliser Badge("Module chargé", "actif")
+      texte "L’inclusion est résolue avant l’exécution ; les cycles sont détectés." taille 12
+    fin
+  fin
+fin

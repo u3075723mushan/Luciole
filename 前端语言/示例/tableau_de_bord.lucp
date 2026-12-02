@@ -1,0 +1,136 @@
+# Tableau de bord — exemple complet en langue d’interface Luciole
+page "Tableau de bord" thème "nuit"
+
+  thème "nuit"
+    fond "#0a1018"
+    surface "#111b28"
+    surface2 "#162233"
+    accent "#4da3ff"
+    texte "#e8eef6"
+    doux "#8595a8"
+    succès "#35c48a"
+    alerte "#f2b544"
+    erreur "#ef5b64"
+  fin
+
+  état utilisateurs = [
+      {"nom": "Camille Roux", "rôle": "Administratrice", "statut": "Actif", "connexions": 128},
+      {"nom": "Louis Mercier", "rôle": "Analyste", "statut": "Actif", "connexions": 96},
+      {"nom": "Aya Benali", "rôle": "Observatrice", "statut": "Invité", "connexions": 54},
+      {"nom": "Noé Fontaine", "rôle": "Ingénieur", "statut": "Actif", "connexions": 211}
+  ]
+  état message = "Prêt."
+  état filtre = ""
+
+  dérivé total = longueur(utilisateurs)
+  dérivé actifs = 3
+
+  fonction rafraichir()
+       message = "Données actualisées à l’instant."
+  fin
+
+  fonction ouvrir_utilisateurs()
+      naviguer("/utilisateurs")
+  fin
+
+  fonction retour()
+      naviguer("/")
+  fin
+
+  composant Métrique(titre, valeur, détail, ton)
+      carte espace 4 marge 16
+        texte (titre) taille 11 couleur "@doux" majuscules
+        texte (valeur) taille 30 gras couleur "@texte"
+        texte (détail) taille 10 couleur (ton)
+      fin
+  fin
+
+  style "page"
+    fond "@fond"
+  fin
+  style "carte"
+    fond "@surface"
+    bord 1
+    bord_couleur "#22344a"
+    rayon 12
+    marge 18
+    espace 10
+  fin
+  style "titre"
+    couleur "@texte"
+    taille 30
+  fin
+  style "texte"
+    couleur "@doux" 
+    taille 13
+  fin
+  style "bouton.primaire"
+    fond "@accent"
+    couleur "#06121f"
+    rayon 8
+    marge 10
+  fin
+  style "bouton"
+    fond "@surface2"
+    couleur "@texte"
+    rayon 8
+    marge 10
+  fin
+  style "tableau"
+    fond "@surface"
+    bord 1
+    bord_couleur "#22344a"
+    rayon 10
+  fin
+  style "graphique"
+    fond "@surface"
+    bord 1
+    bord_couleur "#22344a"
+  fin
+
+  route "/" vers "Vue d’ensemble"
+  route "/utilisateurs" vers "Utilisateurs"
+
+  vue "Vue d’ensemble"
+    colonne marge 32 espace 16
+      rangée espace 12
+        colonne espace 4 poids 1
+          titre "Observatoire des accès" taille 28
+          texte "Suivi de l’activité et des comptes de la plateforme." taille 12
+        fin
+        bouton "Rafraîchir" classe "primaire" au_clic (rafraichir())
+        bouton "Utilisateurs" au_clic (ouvrir_utilisateurs())
+      fin
+      grille colonnes 3 espace 12
+        utiliser Métrique("Comptes", en_texte(total), "comptes enregistrés", "@doux")
+        utiliser Métrique("Actifs", en_texte(actifs), "cette semaine", "@succès")
+        utiliser Métrique("Connexions", "489", "sur 7 jours", "@accent")
+      fin
+      carte
+        rangée espace 10
+          texte "Trafic des connexions" taille 14 gras couleur "@texte"
+          texte "(7 derniers jours)" taille 11 couleur "@doux"
+        fin
+        graphique données ([42, 61, 38, 74, 92, 68, 105]) type_graphique "courbes" hauteur 230
+      fin
+      texte (message) taille 11 couleur "@doux"
+    fin
+  fin
+
+  vue "Utilisateurs"
+    colonne marge 32 espace 16
+      rangée espace 12
+        bouton "← Retour" au_clic (retour())
+        titre "Utilisateurs" taille 24
+      fin
+      tableau source (utilisateurs) colonnes ([
+          {"titre": "Nom", "clé": "nom"},
+          {"titre": "Rôle", "clé": "rôle"},
+          {"titre": "Statut", "clé": "statut"},
+          {"titre": "Connexions", "clé": "connexions"}
+      ])
+      pagination total (total) page_courante 1
+    fin
+  fin
+
+fin

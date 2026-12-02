@@ -1,0 +1,25 @@
+# Compilation Windows (MinGW) — NON TESTÉE dans l’environnement de livraison.
+CC = gcc
+CFLAGS = -std=c99 -O2 -Wall -I../../source -I../../noyau -I.
+LANGAGE = ../../../后端语言/解释器/source
+SOURCES = ../../source/page_util.c ../../source/page_arbre.c \
+          ../../source/page_grammaire.c ../../source/page_analyseur.c \
+          ../../source/page_formats.c \
+          ../../source/page_style.c ../../source/page_runtime.c \
+          ../../source/page_evenements.c ../../source/page_disposition.c \
+          ../../source/page_dessin.c ../../source/page_json.c \
+          ../../source/page_verifier.c \
+          $(LANGAGE)/lexeur.c $(LANGAGE)/analyseur.c $(LANGAGE)/arbre.c \
+          $(LANGAGE)/interpreteur.c $(LANGAGE)/primitives.c \
+          $(LANGAGE)/valeur.c $(LANGAGE)/utf8.c $(LANGAGE)/grand.c \
+          $(LANGAGE)/erreur.c $(LANGAGE)/json.c $(LANGAGE)/empreinte.c \
+          rendu_gdi.c fenetre_win32.c visionneuse.c
+LIBS = -lgdi32 -luser32 -lm
+
+visionneuse.exe: $(SOURCES)
+	$(CC) $(CFLAGS) $(SOURCES) $(LIBS) -o $@
+
+propre:
+	rm -f visionneuse.exe
+
+.PHONY: propre

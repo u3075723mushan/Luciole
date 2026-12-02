@@ -1,0 +1,15 @@
+PAGE|fond=#0b1020|能力封装与接口编排平台
+COL|marge=40,espace=16,fond=#0b1020
+TITRE|taille=30,couleur=#e6edf3,gras=1|能力封装与接口编排平台
+TEXTE|taille=14,couleur=#8b98a5|把业务能力封装为可复用接口，按需编排为执行流程。
+VIDE||10
+FILET|
+CARTE|fond=#111a26,bord=1,couleur=#dbe5ea,marge=22,espace=12|登录观测平台
+TEXTE|taille=12,couleur=#8b98a5|请使用平台分配的账号登录，连续失败将临时锁定。
+CHAMP|nom=compte,placeholder=请输入账号|账号
+CHAMP|nom=mot_de_passe,secret=1,placeholder=请输入口令|口令
+BTN|action=/connexion,methode=post,champs=compte%2Cmot_de_passe,ton=primaire|进入平台
+FIN
+TEXTE|taille=11,couleur=#6b7a8c|账号由平台管理员统一分配；忘记口令请联系值班管理员重置。
+FIN
+FINPAGE

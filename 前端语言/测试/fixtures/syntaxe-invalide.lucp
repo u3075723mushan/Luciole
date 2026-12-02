@@ -1,0 +1,4 @@
+page "Invalide"
+  colonne
+    bouton "Sans fin"
+fin

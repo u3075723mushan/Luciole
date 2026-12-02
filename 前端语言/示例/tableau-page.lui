@@ -1,0 +1,22 @@
+PAGE|fond=#0b1020|Tableau de bord
+COL|marge=30,espace=14
+TITRE|taille=26,couleur=#e6edf3,gras=1|观测总览
+TEXTE|taille=13,couleur=#8b98a5|最近 24 小时的浮标与告警概况。
+VIDE||6
+FILET|
+LIG|espace=16
+METRIQUE||在线浮标18共 21 台
+METRIQUE||越界告警32 条未处置
+METRIQUE||数据完整率99.2%25近 30 天
+FIN
+VIDE||8
+CARTE|fond=#111a26,bord=1,couleur=#dbe5ea,marge=18,espace=10|站点状态
+TAB||站点海域状态最后上报
+RANGEE||ZD-DH-01东海正常2026-11-27 18:00
+RANGEE||ZD-NS-03南海注意2026-11-27 17:42
+RANGEE||ZD-BS-05渤海离线2026-11-27 09:10
+FIN
+BTN|action=/zhandian,methode=get,ton=primaire|查看全部站点
+FIN
+FIN
+FINPAGE

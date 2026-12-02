@@ -1,0 +1,102 @@
+# Annuaire — recherche, filtrage et pagination en Luciole
+page "Annuaire" thème "clair"
+
+  thème "clair"
+    fond "#f4f1ea"
+    surface "#ffffff"
+    encre "#1d2430"
+    doux "#6f7683"
+    accent "#b4552d"
+    filet "#ddd6c8"
+  fin
+
+  état recherche = ""
+  état sélection = 0
+  état personnes = [
+      {"nom": "Camille Roux", "service": "Observation", "courriel": "camille@luciole.fr"},
+      {"nom": "Louis Mercier", "service": "Analyse", "courriel": "louis@luciole.fr"},
+      {"nom": "Aya Benali", "service": "Observation", "courriel": "aya@luciole.fr"},
+      {"nom": "Noé Fontaine", "service": "Ingénierie", "courriel": "noe@luciole.fr"},
+      {"nom": "Mina Park", "service": "Documentation", "courriel": "mina@luciole.fr"},
+      {"nom": "Théo Marchand", "service": "Ingénierie", "courriel": "theo@luciole.fr"}
+  ]
+
+  fonction filtrer(liste, terme)
+      variable résultat = []
+      pour chaque personne dans liste faire
+          soit cible = minuscules(personne["nom"] + " " + personne["service"] + " " + personne["courriel"])
+          si longueur(terme) == 0 ou contient(cible, minuscules(terme)) alors
+              ajouter(résultat, personne)
+          fin
+      fin
+      retourner résultat
+  fin
+
+  dérivé visibles = filtrer(personnes, recherche)
+  dérivé nombre = longueur(visibles)
+
+  style "page"
+    fond "@fond"
+    couleur "@encre"
+  fin
+  style "carte"
+    fond "@surface"
+    bord 1
+    bord_couleur "@filet"
+    rayon 10
+    marge 22
+    espace 12
+  fin
+  style "titre"
+    couleur "@encre"
+  fin
+  style "texte"
+    couleur "@doux"
+    taille 13
+  fin
+  style "champ"
+    fond "#faf8f4"
+    bord_couleur "@filet"
+    couleur "@encre"
+  fin
+  style "tableau"
+    couleur "@encre"
+    fond "@surface"
+    bord 1
+    bord_couleur "@filet"
+    rayon 8
+  fin
+  style "bouton.primaire"
+    fond "@accent"
+    couleur "#fff8f1"
+    rayon 6
+    marge 9
+  fin
+
+  colonne marge 40 espace 16
+    rangée espace 14
+      colonne espace 4 poids 1
+        titre "Annuaire" taille 30
+        texte "Recherchez par nom, service ou adresse électronique." taille 12
+      fin
+      texte (en_texte(nombre) + " résultat(s)") taille 12 couleur "@doux"
+    fin
+    carte
+      rangée espace 12
+        champ ("Recherche") lié recherche placeholder "Camille, Observation, luciole.fr…" poids 1
+        bouton "Effacer" au_clic (réinitialiser())
+      fin
+    fin
+    tableau source (visibles) colonnes ([
+        {"titre": "Nom", "clé": "nom"},
+        {"titre": "Service", "clé": "service"},
+        {"titre": "Courriel", "clé": "courriel"}
+    ])
+    pagination total (nombre) page_courante 1 taille_page 10
+    texte "La recherche est recalculée à chaque frappe par une valeur dérivée Luciole." taille 10 couleur "@doux"
+  fin
+
+  fonction réinitialiser()
+      recherche = ""
+  fin
+fin

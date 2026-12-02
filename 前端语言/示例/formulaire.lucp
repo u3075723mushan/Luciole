@@ -1,0 +1,166 @@
+# Formulaire dynamique — validation, édition, modale et fichier natif
+page "Formulaire dynamique" thème "papier"
+
+  thème "papier"
+    fond "#f6f3ec"
+    surface "#ffffff"
+    encre "#20242c"
+    doux "#737a86"
+    accent "#2f6f5e"
+    erreur "#c0453f"
+    filet "#e0d9cb"
+  fin
+
+  état nom = ""
+  état rôle = "Observateur"
+  état message = ""
+  état éditer = -1
+  état modale = faux
+  état membres = [
+      {"nom": "Camille Roux", "rôle": "Administratrice"},
+      {"nom": "Louis Mercier", "rôle": "Analyste"}
+  ]
+
+  dérivé valide = longueur(nom) >= 2
+
+  fonction ajouter_membre()
+      si valide alors
+          ajouter(membres, {"nom": nom, "rôle": rôle})
+          nom = ""
+          message = "Membre ajouté."
+      sinon
+          message = "Le nom doit contenir au moins deux caractères."
+      fin
+  fin
+
+  fonction supprimer(index)
+      si index >= 0 et index < longueur(membres) alors
+          retirer(membres, index)
+          message = "Membre supprimé."
+      fin
+  fin
+
+  fonction ouvrir(index)
+      éditer = index
+      nom = membres[index]["nom"]
+      rôle = membres[index]["rôle"]
+      modale = vrai
+  fin
+
+  fonction enregistrer()
+      si valide et éditer >= 0 alors
+          membres[éditer] = {"nom": nom, "rôle": rôle}
+          modale = faux
+          nom = ""
+          message = "Modification enregistrée."
+      sinon
+          message = "Nom invalide."
+      fin
+  fin
+
+  fonction fermer()
+      modale = faux
+      nom = ""
+      message = ""
+  fin
+
+  fonction choisir()
+      soit chemin = choisir_fichier("Fichiers texte")
+      si chemin != rien alors
+          message = "Fichier choisi : " + chemin
+      fin
+  fin
+
+  style "page"
+    fond "@fond"
+    couleur "@encre"
+  fin
+  style "carte"
+    fond "@surface"
+    bord 1
+    bord_couleur "@filet"
+    rayon 10
+    marge 22
+    espace 12
+  fin
+  style "titre"
+    couleur "@encre"
+  fin
+  style "texte"
+    couleur "@doux"
+    taille 13
+  fin
+  style "champ"
+    fond "#fbf9f5"
+    bord_couleur "@filet"
+    couleur "@encre"
+  fin
+  style "bouton.primaire"
+    fond "@accent"
+    couleur "#f7fffb"
+    rayon 6
+    marge 9
+  fin
+  style "bouton"
+    fond "#eee9df"
+    couleur "@encre"
+    rayon 6
+    marge 9
+  fin
+  style "tableau"
+    couleur "@encre"
+  fin
+  style "modal"
+    fond "@surface"
+    bord 1
+    bord_couleur "@filet"
+    rayon 12
+    marge 24
+    largeur 420
+    position absolu
+    x 300
+    y 160
+  fin
+
+  colonne marge 44 espace 18
+    titre "Formulaire dynamique" taille 30
+    texte "Validation, ajout, suppression, édition en modale et dialogue natif." taille 12
+
+    carte
+      rangée espace 12
+        champ ("Nom du membre") lié nom placeholder "Deux caractères minimum" poids 2
+        champ ("Rôle") lié rôle placeholder "Observateur" poids 1
+        bouton "Ajouter" classe "primaire" au_clic (ajouter_membre())
+        bouton "Fichier…" au_clic (choisir())
+      fin
+      texte (message) taille 11 couleur "@doux"
+    fin
+
+    tableau source (membres) colonnes ([
+        {"titre": "Nom", "clé": "nom"},
+        {"titre": "Rôle", "clé": "rôle"}
+    ])
+
+    pour chaque membre dans membres faire
+      rangée espace 10
+        texte (membre["nom"] + " — " + membre["rôle"]) taille 13 poids 1
+        bouton "Modifier" au_clic (ouvrir(indice_de(membres, membre)))
+        bouton "Supprimer" au_clic (supprimer(indice_de(membres, membre)))
+      fin
+    fin
+
+    si modale alors
+      modal ouvert
+        colonne espace 10
+          titre "Modifier le membre" taille 20
+          champ ("Nom") lié nom
+          champ ("Rôle") lié rôle
+          rangée espace 10
+            bouton "Enregistrer" classe "primaire" au_clic (enregistrer())
+            bouton "Fermer" au_clic (fermer())
+          fin
+        fin
+      fin
+    fin
+  fin
+fin

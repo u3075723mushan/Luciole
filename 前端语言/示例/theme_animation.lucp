@@ -1,0 +1,124 @@
+# Thèmes et animation — démonstration du moteur de style et des minuteries
+page "Thèmes et animation" thème "nuit"
+
+  état progression = 0
+  état accent = "#4da3ff"
+  état fond_page = "#0a1220"
+  état fond_carte = "#121e2d"
+  état en_pause = faux
+
+  fonction animer()
+      si non en_pause alors
+          progression = progression + 2
+          si progression > 100 alors
+              progression = 0
+          fin
+      fin
+  fin
+
+  fonction nuit()
+      accent = "#4da3ff"
+      fond_page = "#0a1220"
+      fond_carte = "#121e2d"
+  fin
+
+  fonction aube()
+      accent = "#e08a4b"
+      fond_page = "#1b1410"
+      fond_carte = "#2a2018"
+  fin
+
+  fonction foret()
+      accent = "#48c78e"
+      fond_page = "#08160f"
+      fond_carte = "#10251b"
+  fin
+
+  fonction basculer()
+      en_pause = non en_pause
+  fin
+
+  au_démarrage
+      définir_intervalle(40, animer)
+  fin
+
+  style "page"
+    fond (fond_page)
+    couleur "#e9eef5"
+  fin
+  style "carte"
+    fond (fond_carte)
+    bord 1
+    bord_couleur (accent)
+    rayon 14
+    marge 22
+    espace 12
+  fin
+  style "titre"
+    couleur "#f2f6fa"
+  fin
+  style "texte"
+    couleur "#93a4b8"
+    taille 13
+  fin
+  style "bouton"
+    fond "#1a2a3c"
+    couleur "#e7eef6"
+    rayon 8
+    marge 10
+  fin
+  style "bouton.primaire"
+    fond (accent)
+    couleur "#06121f"
+    rayon 8
+    marge 10
+  fin
+  style "bouton.primaire"
+    au_survol
+      fond (accent)
+      rayon 12
+    fin
+  fin
+
+  colonne marge 48 espace 18
+    rangée espace 12
+      colonne espace 4 poids 1
+        titre "Thèmes et animation" taille 30
+        texte "La couleur, la progression et les styles sont recalculés par le moteur à chaque image logique." taille 12
+      fin
+      bouton "Nuit" au_clic (nuit())
+      bouton "Aube" au_clic (aube())
+      bouton "Forêt" au_clic (foret())
+      bouton "Pause / Reprendre" classe "primaire" au_clic (basculer())
+    fin
+
+    carte
+      rangée espace 16
+        texte "Progression" taille 12
+        texte (en_texte(progression) + " %") taille 28 gras couleur (accent)
+      fin
+      progression valeur (progression)
+      texte "La minuterie Luciole appelle la fonction animer toutes les 40 ms ; la barre et le pourcentage sont des états réactifs." taille 11
+    fin
+
+    grille colonnes 3 espace 14
+      carte
+        texte "Palette active" taille 11
+        texte (accent) taille 20 gras
+        texte (fond_page + " · " + accent) taille 10
+      fin
+      carte
+        texte "Images logiques" taille 11
+        texte (en_texte(progression * 25)) taille 20 gras
+        texte "Calculé à partir de la progression." taille 10
+      fin
+      carte
+        texte "État" taille 11
+        texte (en_pause) taille 20 gras
+        texte "Pause ou reprise de l’horloge de page." taille 10
+      fin
+    fin
+
+    texte "Survolez les boutons : les styles d’état au_survol sont appliqués par le moteur, sans CSS." taille 10
+  fin
+fin

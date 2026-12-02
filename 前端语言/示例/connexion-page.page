@@ -1,0 +1,19 @@
+# 登录页：由 Luciole 浏览器原生绘制，不产生 HTML/CSS/JS
+page "能力封装与接口编排平台" fond "#0b1020"
+
+  colonne marge 40 espace 16 fond "#0b1020"
+
+    titre "能力封装与接口编排平台" taille 30 couleur "#e6edf3" gras
+    texte "把业务能力封装为可复用接口，按需编排为执行流程。" taille 14 couleur "#8b98a5"
+    vide 10
+    filet
+
+    carte "登录观测平台" fond "#111a26" bord 1 couleur "#dbe5ea" marge 22 espace 12
+      texte "请使用平台分配的账号登录，连续失败将临时锁定。" taille 12 couleur "#8b98a5"
+      champ "账号" nom compte placeholder "请输入账号"
+      champ "口令" nom mot_de_passe secret placeholder "请输入口令"
+      bouton "进入平台" action "/connexion" methode "post" champs "compte,mot_de_passe" ton "primaire"
+    fin
+
+    texte "账号由平台管理员统一分配；忘记口令请联系值班管理员重置。" taille 11 couleur "#6b7a8c"
+  fin

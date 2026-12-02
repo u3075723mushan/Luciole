@@ -1,0 +1,29 @@
+# Tableau de bord — page d’exemple du langage de page.
+# Rendu : ./解释器/luciole-frontend rendre 示例/tableau-page.page sortie.png
+page "Tableau de bord" fond "#0b1020"
+
+  colonne marge 30 espace 14
+
+    titre "观测总览" taille 26 couleur "#e6edf3" gras
+    texte "最近 24 小时的浮标与告警概况。" taille 13 couleur "#8b98a5"
+    vide 6
+    filet
+
+    ligne espace 16
+      metrique "在线浮标" "18" "共 21 台"
+      metrique "越界告警" "3" "2 条未处置"
+      metrique "数据完整率" "99.2%" "近 30 天"
+    fin
+
+    vide 8
+
+    carte "站点状态" fond "#111a26" bord 1 couleur "#dbe5ea" marge 18 espace 10
+      tableau "站点" "海域" "状态" "最后上报"
+        rangee "ZD-DH-01" "东海" "正常" "2026-11-27 18:00"
+        rangee "ZD-NS-03" "南海" "注意" "2026-11-27 17:42"
+        rangee "ZD-BS-05" "渤海" "离线" "2026-11-27 09:10"
+      fin
+      bouton "查看全部站点" action /zhandian methode get ton primaire
+    fin
+
+  fin

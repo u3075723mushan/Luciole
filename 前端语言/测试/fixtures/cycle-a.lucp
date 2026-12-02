@@ -1,0 +1,3 @@
+page "Cycle A" thème "x"
+  inclure "cycle-b.lucp"
+fin

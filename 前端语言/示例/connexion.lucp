@@ -1,0 +1,87 @@
+# Page de connexion — langage d’interface Luciole (.lucp)
+# Aucun HTML, CSS ou JavaScript n’est produit : cette source est analysée
+# et dessinée par le moteur Luciole.
+page "Connexion" thème "sombre"
+
+  thème "sombre"
+    fond "#0b1020"
+    surface "#111a26"
+    accent "#4da3ff"
+    texte "#e6edf3"
+    doux "#8b98a5"
+    erreur "#ff6b6b"
+  fin
+
+  état compte = ""
+  état mot_de_passe = ""
+  état message = ""
+
+  dérivé peut_valider = longueur(compte) > 0 et longueur(mot_de_passe) >= 6
+
+  fonction se_connecter()
+      si peut_valider alors
+          message = "Connexion en cours…"
+      sinon
+          message = "Renseignez un compte et un mot de passe de 6 caractères."
+      fin
+  fin
+
+  fonction effacer()
+      compte = ""
+      mot_de_passe = ""
+      message = ""
+  fin
+
+  style "page"
+    fond "@fond"
+  fin
+
+  style "carte"
+    fond "@surface"
+    rayon 14
+    bord 1
+    bord_couleur "#243244"
+    marge 28
+    espace 14
+  fin
+
+  style "titre"
+    couleur "@texte"
+    taille 26
+  fin
+
+  style "texte"
+    couleur "@doux"
+    taille 14
+  fin
+
+  style "bouton.primaire"
+    fond "@accent"
+    couleur "#04121f"
+    rayon 8
+    marge 12
+  fin
+
+  colonne classe "page" marge 48 espace 18
+    titre "Observatoire côtier" taille 30
+    texte "Accédez à la plateforme d’observation des bouées." taille 14
+
+    carte classe "carte"
+      texte "Connectez-vous avec le compte attribué par l’administrateur." taille 13
+      champ ("Compte") lié compte placeholder "ex. observateur"
+      champ_secret ("Mot de passe") lié mot_de_passe placeholder "6 caractères minimum"
+      si longueur(message) > 0 alors
+        alerte (message) ton "erreur"
+      fin
+      rangée espace 10
+        bouton "Se connecter" classe "primaire" au_clic (se_connecter())
+        bouton "Effacer" au_clic (effacer())
+      fin
+    fin
+  fin
+
+  vue "Tableau de bord"
+    titre "Bienvenue"
+  fin
+
+fin
