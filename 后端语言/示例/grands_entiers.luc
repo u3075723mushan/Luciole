@@ -1,0 +1,9 @@
+# Arithmétique exacte au-delà du domaine de double
+soit tres_grand = 123456789012345678901234567890
+
+afficher("valeur      : " + en_texte(tres_grand))
+afficher("doublé      : " + en_texte(tres_grand * 2))
+afficher("au carré    : " + en_texte(100000000000000000000 * 100000000000000000000))
+afficher("retenue     : " + en_texte(999999999999999999999 + 1))
+afficher("négatif     : " + en_texte(-tres_grand))
+afficher("comparaison : " + en_texte(tres_grand > 1000))

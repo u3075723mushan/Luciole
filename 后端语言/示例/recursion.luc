@@ -1,0 +1,17 @@
+fonction factorielle(n)
+    si n <= 1 alors
+        retourner 1
+    fin
+    retourner n * factorielle(n - 1)
+fin
+
+fonction fibonacci(n)
+    si n < 2 alors
+        retourner n
+    fin
+    retourner fibonacci(n - 1) + fibonacci(n - 2)
+fin
+
+afficher("5! = " + en_texte(factorielle(5)))
+afficher("10! = " + en_texte(factorielle(10)))
+afficher("fib(10) = " + en_texte(fibonacci(10)))

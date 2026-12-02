@@ -1,0 +1,17 @@
+fonction carré(nombre)
+    retourner nombre * nombre
+fin
+
+soit prénom = "Camille"
+afficher("Bonjour, " + prénom)
+
+variable compteur = 0
+
+tant que compteur < 3 faire
+    afficher(carré(compteur))
+    compteur = compteur + 1
+fin
+
+pour chaque fruit dans ["pomme", "poire"] faire
+    afficher(fruit)
+fin

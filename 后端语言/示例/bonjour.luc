@@ -1,0 +1,4 @@
+# Premier programme
+afficher("Bonjour, monde !")
+soit nom = saisir("Comment vous appelez-vous ? ")
+afficher("Enchanté, " + nom + ".")

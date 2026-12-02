@@ -1,0 +1,15 @@
+# Listes, dictionnaires et manipulations
+soit fruits = ["pomme", "poire", "kiwi"]
+ajouter(fruits, "figue")
+afficher(fruits)
+afficher(longueur(fruits))
+afficher(fruits[0])
+
+soit fiche = {"nom": "bouée Nord", "profondeur": 18.5}
+fiche["etat"] = "actif"
+afficher(fiche["nom"])
+afficher(a_clé(fiche, "etat"))
+
+pour chaque f dans fruits faire
+    afficher("fruit : " + f)
+fin
